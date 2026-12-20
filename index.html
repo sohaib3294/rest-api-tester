@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REST API Tester — Sohaib bin Naseer</title>
+<style>body{font-family:system-ui,sans-serif;background:#101014;color:#eee;margin:0;padding:2rem 5%}h1{font-size:2.2rem}.row{display:flex;gap:.6rem;flex-wrap:wrap}select,input,textarea,button{font:inherit;padding:.8rem;border-radius:12px;border:1px solid #333;background:#1a1a20;color:#eee}input{flex:1;min-width:240px}textarea{width:100%;min-height:110px;margin-top:.8rem}button{background:#22c55e;color:#06130a;font-weight:700;border:0;cursor:pointer}pre{background:#16161c;border:1px solid #2a2a33;border-radius:14px;padding:1.2rem;overflow:auto;white-space:pre-wrap}.badge{display:inline-block;padding:.25rem .7rem;border-radius:99px;background:#223;color:#9fd}</style></head>
+<body><h1>REST API Tester</h1><p>Send requests, inspect status, time and JSON response. Built for API testing practice.</p>
+<div class="row"><select id="m"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select>
+<input id="u" value="https://jsonplaceholder.typicode.com/users/1"><button onclick="send()">Send</button></div>
+<textarea id="b" placeholder='Request body JSON (POST/PUT) e.g. {"title":"test"}'></textarea>
+<p><span class="badge" id="s">No request yet</span> <span class="badge" id="t"></span></p><pre id="o">Response will appear here.</pre>
+<script>async function send(){const t0=performance.now();s.textContent='Sending...';try{const r=await fetch(u.value,{method:m.value,headers:{'Content-Type':'application/json'},body:['POST','PUT'].includes(m.value)&&b.value?b.value:undefined});const txt=await r.text();s.textContent=r.status+' '+r.statusText;t.textContent=Math.round(performance.now()-t0)+' ms';try{o.textContent=JSON.stringify(JSON.parse(txt),null,2)}catch{o.textContent=txt}}catch(e){s.textContent='Error';o.textContent=e.message}}</script></body></html>
